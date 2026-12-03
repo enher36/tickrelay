@@ -1,4 +1,4 @@
-"""Python 3 standard-library client for Server A and signed webhook verifier."""
+"""Python 3 standard-library client for TickRelay and signed webhook verifier."""
 
 import argparse
 import gzip
@@ -109,14 +109,14 @@ class Client:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Query a ticker from Server A")
-    parser.add_argument("--base-url", default=os.getenv("CRY_P2P_BASE_URL", "http://127.0.0.1:8080"))
+    parser = argparse.ArgumentParser(description="Query a ticker from TickRelay")
+    parser.add_argument("--base-url", default=os.getenv("TICKRELAY_BASE_URL", "http://127.0.0.1:8080"))
     parser.add_argument("--exchange", default="binance", help="exchange name or all")
     parser.add_argument("--symbol", default="BTC-USDT")
     parser.add_argument("--market", default="spot", choices=("spot", "perp"))
     parser.add_argument("--nocache", action="store_true")
     args = parser.parse_args()
-    client = Client(args.base_url, os.getenv("CRY_P2P_API_KEY", ""), os.getenv("CRY_P2P_HMAC_SECRET", ""))
+    client = Client(args.base_url, os.getenv("TICKRELAY_API_KEY", ""), os.getenv("TICKRELAY_HMAC_SECRET", ""))
     try:
         print(json.dumps(client.ticker(args.exchange, args.symbol, args.market, args.nocache),
                          indent=2, ensure_ascii=False))

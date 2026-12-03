@@ -9,13 +9,13 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"cry-p2p/internal/config"
-	"cry-p2p/internal/exchange"
-	"cry-p2p/internal/exchange/binance"
-	"cry-p2p/internal/exchange/bitget"
-	"cry-p2p/internal/exchange/okx"
-	"cry-p2p/internal/metrics"
-	"cry-p2p/internal/ratelimit"
+	"github.com/enher36/tickrelay/internal/config"
+	"github.com/enher36/tickrelay/internal/exchange"
+	"github.com/enher36/tickrelay/internal/exchange/binance"
+	"github.com/enher36/tickrelay/internal/exchange/bitget"
+	"github.com/enher36/tickrelay/internal/exchange/okx"
+	"github.com/enher36/tickrelay/internal/metrics"
+	"github.com/enher36/tickrelay/internal/ratelimit"
 )
 
 func TestProxyRelay(t *testing.T) {

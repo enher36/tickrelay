@@ -7,7 +7,7 @@ import (
 	"math/rand/v2"
 	"time"
 
-	"cry-p2p/internal/model"
+	"github.com/enher36/tickrelay/internal/model"
 	"golang.org/x/time/rate"
 )
 

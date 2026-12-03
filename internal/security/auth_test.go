@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"cry-p2p/internal/config"
+	"github.com/enher36/tickrelay/internal/config"
 )
 
 func TestSignatureVector(t *testing.T) {

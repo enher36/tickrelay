@@ -7,7 +7,7 @@ import (
 	"strconv"
 	"time"
 
-	"cry-p2p/internal/model"
+	"github.com/enher36/tickrelay/internal/model"
 )
 
 // Number decodes the numeric strings used by exchanges as well as JSON numbers.

@@ -12,7 +12,7 @@ import (
 	"os/signal"
 	"syscall"
 
-	"cry-p2p/pkg/client"
+	"github.com/enher36/tickrelay/pkg/client"
 )
 
 func main() {
@@ -24,13 +24,13 @@ func main() {
 }
 
 func run(ctx context.Context) error {
-	base := os.Getenv("CRY_P2P_BASE_URL")
+	base := os.Getenv("TICKRELAY_BASE_URL")
 	if base == "" {
 		base = "http://127.0.0.1:8080"
 	}
-	secret := os.Getenv("CRY_P2P_HMAC_SECRET")
+	secret := os.Getenv("TICKRELAY_HMAC_SECRET")
 	c, err := client.New(client.Options{
-		BaseURL: base, APIKey: os.Getenv("CRY_P2P_API_KEY"), HMACSecret: secret, UseHMAC: secret != "",
+		BaseURL: base, APIKey: os.Getenv("TICKRELAY_API_KEY"), HMACSecret: secret, UseHMAC: secret != "",
 	})
 	if err != nil {
 		return err

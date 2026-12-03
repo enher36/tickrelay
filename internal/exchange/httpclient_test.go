@@ -12,9 +12,9 @@ import (
 	"testing"
 	"time"
 
-	"cry-p2p/internal/config"
-	"cry-p2p/internal/metrics"
-	"cry-p2p/internal/model"
+	"github.com/enher36/tickrelay/internal/config"
+	"github.com/enher36/tickrelay/internal/metrics"
+	"github.com/enher36/tickrelay/internal/model"
 )
 
 func testClient(t *testing.T, proxy string, collector *metrics.Collector) *HTTPClient {

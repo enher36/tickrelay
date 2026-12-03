@@ -12,12 +12,12 @@ import (
 	"testing"
 	"time"
 
-	"cry-p2p/internal/config"
-	"cry-p2p/internal/exchange"
-	"cry-p2p/internal/hub"
-	"cry-p2p/internal/metrics"
-	"cry-p2p/internal/model"
-	"cry-p2p/internal/security"
+	"github.com/enher36/tickrelay/internal/config"
+	"github.com/enher36/tickrelay/internal/exchange"
+	"github.com/enher36/tickrelay/internal/hub"
+	"github.com/enher36/tickrelay/internal/metrics"
+	"github.com/enher36/tickrelay/internal/model"
+	"github.com/enher36/tickrelay/internal/security"
 	"github.com/gorilla/websocket"
 )
 

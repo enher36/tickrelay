@@ -16,7 +16,7 @@ import (
 	"strings"
 	"time"
 
-	"cry-p2p/internal/model"
+	"github.com/enher36/tickrelay/internal/model"
 	"gopkg.in/yaml.v3"
 )
 
@@ -163,9 +163,9 @@ func Default() Config {
 	}
 }
 
-// Load applies defaults, optional YAML, then CRY_P2P_* overrides and validates the result.
-// Environment variable names follow YAML keys, for example CRY_P2P_SERVER_TLS_ENABLED.
-// String lists accept comma-separated values. CRY_P2P_PUSH_JOBS accepts a YAML list.
+// Load applies defaults, optional YAML, then TICKRELAY_* overrides and validates the result.
+// Environment variable names follow YAML keys, for example TICKRELAY_SERVER_TLS_ENABLED.
+// String lists accept comma-separated values. TICKRELAY_PUSH_JOBS accepts a YAML list.
 func Load(path string) (*Config, error) {
 	cfg := Default()
 	if path != "" {
@@ -178,7 +178,7 @@ func Load(path string) (*Config, error) {
 			return nil, fmt.Errorf("decode config: %w", err)
 		}
 	}
-	if err := applyEnv(reflect.ValueOf(&cfg).Elem(), "CRY_P2P"); err != nil {
+	if err := applyEnv(reflect.ValueOf(&cfg).Elem(), "TICKRELAY"); err != nil {
 		return nil, err
 	}
 	for i := range cfg.Push.Jobs {

@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"cry-p2p/internal/model"
+	"github.com/enher36/tickrelay/internal/model"
 )
 
 func TestSnapshotAndPrometheus(t *testing.T) {
@@ -47,10 +47,10 @@ func TestSnapshotAndPrometheus(t *testing.T) {
 		t.Fatalf("Content-Type = %q", got)
 	}
 	for _, want := range []string{
-		`cry_p2p_http_requests_total{method="GET",route="/quoted\"\\\nroute",status="200"} 2`,
-		`cry_p2p_upstream_latency_milliseconds_total{exchange="okx",endpoint="/ticker"} 2.25`,
-		`# TYPE cry_p2p_ws_upstream_subscriptions gauge`,
-		`cry_p2p_push_deliveries_total{result="dropped"} 1`,
+		`tickrelay_http_requests_total{method="GET",route="/quoted\"\\\nroute",status="200"} 2`,
+		`tickrelay_upstream_latency_milliseconds_total{exchange="okx",endpoint="/ticker"} 2.25`,
+		`# TYPE tickrelay_ws_upstream_subscriptions gauge`,
+		`tickrelay_push_deliveries_total{result="dropped"} 1`,
 	} {
 		if !strings.Contains(w.Body.String(), want) {
 			t.Errorf("missing %s in output:\n%s", want, w.Body.String())

@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"cry-p2p/internal/model"
+	"github.com/enher36/tickrelay/internal/model"
 )
 
 func TestRegistry(t *testing.T) {

@@ -12,11 +12,11 @@ import (
 	"strings"
 	"time"
 
-	"cry-p2p/internal/config"
-	"cry-p2p/internal/exchange"
-	"cry-p2p/internal/metrics"
-	"cry-p2p/internal/model"
-	"cry-p2p/internal/ratelimit"
+	"github.com/enher36/tickrelay/internal/config"
+	"github.com/enher36/tickrelay/internal/exchange"
+	"github.com/enher36/tickrelay/internal/metrics"
+	"github.com/enher36/tickrelay/internal/model"
+	"github.com/enher36/tickrelay/internal/ratelimit"
 )
 
 const Prefix = "/api/v1/proxy/"

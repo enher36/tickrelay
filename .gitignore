@@ -1,5 +1,6 @@
 .phase1-tools/
 bin/
+/tickrelay
 configs/config.yaml
 *.exe
 *.test

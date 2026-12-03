@@ -1,4 +1,4 @@
-module cry-p2p
+module github.com/enher36/tickrelay
 
 go 1.22
 

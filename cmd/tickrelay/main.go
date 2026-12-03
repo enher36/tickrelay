@@ -11,24 +11,24 @@ import (
 	"os/signal"
 	"syscall"
 
-	"cry-p2p/internal/cache"
-	"cry-p2p/internal/config"
-	"cry-p2p/internal/exchange"
-	"cry-p2p/internal/exchange/binance"
-	"cry-p2p/internal/exchange/bitget"
-	"cry-p2p/internal/exchange/okx"
-	"cry-p2p/internal/hub"
-	"cry-p2p/internal/metrics"
-	"cry-p2p/internal/model"
-	"cry-p2p/internal/proxy"
-	"cry-p2p/internal/pusher"
-	"cry-p2p/internal/ratelimit"
-	"cry-p2p/internal/security"
-	"cry-p2p/internal/server"
+	"github.com/enher36/tickrelay/internal/cache"
+	"github.com/enher36/tickrelay/internal/config"
+	"github.com/enher36/tickrelay/internal/exchange"
+	"github.com/enher36/tickrelay/internal/exchange/binance"
+	"github.com/enher36/tickrelay/internal/exchange/bitget"
+	"github.com/enher36/tickrelay/internal/exchange/okx"
+	"github.com/enher36/tickrelay/internal/hub"
+	"github.com/enher36/tickrelay/internal/metrics"
+	"github.com/enher36/tickrelay/internal/model"
+	"github.com/enher36/tickrelay/internal/proxy"
+	"github.com/enher36/tickrelay/internal/pusher"
+	"github.com/enher36/tickrelay/internal/ratelimit"
+	"github.com/enher36/tickrelay/internal/security"
+	"github.com/enher36/tickrelay/internal/server"
 )
 
 func main() {
-	path := flag.String("config", os.Getenv("CRY_P2P_CONFIG"), "path to the gateway YAML config")
+	path := flag.String("config", os.Getenv("TICKRELAY_CONFIG"), "path to the gateway YAML config")
 	flag.Parse()
 	if err := run(*path); err != nil {
 		slog.Error("gateway stopped", "error", err)

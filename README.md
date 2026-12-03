@@ -1,6 +1,6 @@
-# cry-p2p
+# TickRelay
 
-cry-p2p 是面向 Server B 的加密货币行情网关。Server A 接入 OKX、Binance 和 Bitget，将现货与永续合约行情转换为统一格式，并提供 REST 查询、WebSocket 订阅、交易所原生 HTTP 接口转发和主动推送。
+TickRelay 是面向 Server B 的加密货币行情网关。Server A 接入 OKX、Binance 和 Bitget，将现货与永续合约行情转换为统一格式，并提供 REST 查询、WebSocket 订阅、交易所原生 HTTP 接口转发和主动推送。
 
 ~~~text
 OKX / Binance / Bitget
@@ -17,7 +17,7 @@ Server A ── REST / WebSocket / HTTP 代理 ──► Server B 拉取
 
 | 路径 | 用途 |
 | --- | --- |
-| `cmd/server-a` | 网关入口、配置加载和优雅停机 |
+| `cmd/tickrelay` | 网关入口、配置加载和优雅停机 |
 | `internal/exchange` | 交易所适配器和出站传输 |
 | `internal/server` | HTTP 路由、行情缓存、健康检查、日志和指标 |
 | `internal/proxy`、`internal/hub`、`internal/pusher` | 原生 HTTP 转发、主题共享和主动推送 |
@@ -33,7 +33,7 @@ Server A ── REST / WebSocket / HTTP 代理 ──► Server B 拉取
 ~~~sh
 cp configs/config.example.yaml configs/config.yaml
 make build
-./bin/server-a -config configs/config.yaml
+./bin/tickrelay -config configs/config.yaml
 curl -fsS http://127.0.0.1:8080/healthz
 ~~~
 
@@ -41,24 +41,24 @@ Windows PowerShell 可以直接使用 Go 命令。
 
 ~~~powershell
 Copy-Item configs/config.example.yaml configs/config.yaml
-go build -o bin/server-a.exe ./cmd/server-a
-.\bin\server-a.exe -config configs/config.yaml
+go build -o bin/tickrelay.exe ./cmd/tickrelay
+.\bin\tickrelay.exe -config configs/config.yaml
 ~~~
 
-`CRY_P2P_CONFIG` 可指定配置路径，显式 `-config` 优先。省略路径时使用默认值和环境变量。默认配置没有 API 密钥，此时只有探针可用。收到 SIGINT 或 SIGTERM 后，服务会进入未就绪状态，在统一的停机时限内等待 HTTP 请求、关闭 WebSocket 并排空推送队列。
+`TICKRELAY_CONFIG` 可指定配置路径，显式 `-config` 优先。省略路径时使用默认值和环境变量。默认配置没有 API 密钥，此时只有探针可用。收到 SIGINT 或 SIGTERM 后，服务会进入未就绪状态，在统一的停机时限内等待 HTTP 请求、关闭 WebSocket 并排空推送队列。
 
-使用 Docker Compose 时，先准备同一份配置。
+使用 Docker Compose 时，先准备同一份配置。Compose 将构建并运行 `tickrelay:local` 镜像。
 
 ~~~sh
 docker compose up -d --build
-docker compose logs -f server-a
+docker compose logs -f tickrelay
 ~~~
 
 Compose 将配置只读挂载到 `/app/configs/config.yaml`，默认发布端口 8080，以容器内的 HTTP `/healthz` 检查存活。若修改监听端口或启用 Server A 自身 TLS，要同步调整端口映射、健康检查协议和证书挂载。容器内的 `127.0.0.1` 指向容器本身。推送到宿主机或另一容器时，使用容器可达的主机名，并让接收端监听相应地址。
 
 ## 配置
 
-完整模板在 `configs/config.example.yaml`。配置优先级为环境变量、YAML、内置默认值。环境变量以 `CRY_P2P_` 开头，后接 YAML 键路径的大写形式，例如 `CRY_P2P_SERVER_LISTEN_ADDR`。字符串列表可使用逗号分隔，`CRY_P2P_PUSH_JOBS` 接收 YAML 列表。
+完整模板在 `configs/config.example.yaml`。配置优先级为环境变量、YAML、内置默认值。环境变量以 `TICKRELAY_` 开头，后接 YAML 键路径的大写形式，例如 `TICKRELAY_SERVER_LISTEN_ADDR`。字符串列表可使用逗号分隔，`TICKRELAY_PUSH_JOBS` 接收 YAML 列表。
 
 | 配置段 | 主要字段 |
 | --- | --- |
@@ -79,7 +79,7 @@ Compose 将配置只读挂载到 `/app/configs/config.yaml`，默认发布端口
 | --- | --- |
 | `GET /healthz` | 返回 `{"status":"ok","time":…}`。 |
 | `GET /readyz` | 注册了适配器且服务仍接收流量时返回 200 和 `status=ready`，否则返回 503 和 `status=not_ready`。 |
-| `GET /metrics` | Prometheus 文本。传入 `format=json` 获取指标快照，包括 HTTP、上游、缓存、WS、代理和推送统计。 |
+| `GET /metrics` | Prometheus 文本，指标名以 `tickrelay_` 开头。传入 `format=json` 获取指标快照，包括 HTTP、上游、缓存、WS、代理和推送统计。 |
 | `GET /api/v1/market/ticker` | `exchange`、`symbol` 必填，`market` 默认 `spot`。使用 `exchange=all` 并发查询所有已启用交易所。 |
 | `GET /api/v1/market/klines` | `exchange`、`symbol`、`interval` 必填。可选 `market`、`start_time`、`end_time` 和 `limit`。周期示例 `1m`、`1h`、`1d`，支持范围取决于交易所。 |
 | `GET /api/v1/market/orderbook` | `exchange`、`symbol` 必填，可选 `market` 和 `depth`。盘口档位字段为 `price`、`size`。 |
@@ -94,7 +94,7 @@ Compose 将配置只读挂载到 `/app/configs/config.yaml`，默认发布端口
 
 ## WebSocket 订阅
 
-连接 `ws://<Server-A>/ws/v1/stream` 或对应的 `wss://` 地址。使用认证请求头。无法自定义头的浏览器也可把认证参数放在查询字符串中，详见签名章节。
+连接 `ws://<tickrelay-host>/ws/v1/stream` 或对应的 `wss://` 地址。使用认证请求头。无法自定义头的浏览器也可把认证参数放在查询字符串中，详见签名章节。
 
 ~~~json
 {"op":"subscribe","args":[{"exchange":"binance","market":"spot","channel":"ticker","symbol":"BTC-USDT"}]}
@@ -152,7 +152,13 @@ SHA256_HEX(BODY)
 
 ## Server B 示例
 
-Go SDK 的包路径为 `cry-p2p/pkg/client`。外部项目可以通过本地 checkout 引用当前模块，例如运行 `go mod edit -require=cry-p2p@v0.0.0 -replace=cry-p2p=../cry-p2p`。在项目中构造客户端并传入可取消的上下文。
+Go SDK 的包路径为 `github.com/enher36/tickrelay/pkg/client`。在外部 Go 项目中运行以下命令安装客户端。
+
+~~~sh
+go get github.com/enher36/tickrelay/pkg/client
+~~~
+
+在项目中构造客户端并传入可取消的上下文。
 
 ~~~go
 c, err := client.New(client.Options{
@@ -172,9 +178,9 @@ fmt.Println(ticker.Data.Last, ticker.Meta.Cached)
 运行完整拉取示例，覆盖行情 REST、聚合、原生代理和实时 WS。
 
 ~~~sh
-export CRY_P2P_BASE_URL=http://127.0.0.1:8080
-export CRY_P2P_API_KEY='<Server A API key>'
-export CRY_P2P_HMAC_SECRET='<Server A HMAC secret>'
+export TICKRELAY_BASE_URL=http://127.0.0.1:8080
+export TICKRELAY_API_KEY='<Server A API key>'
+export TICKRELAY_HMAC_SECRET='<Server A HMAC secret>'
 go run ./examples/b-server-pull
 ~~~
 
@@ -186,7 +192,7 @@ export B_REVERSE_WS_HMAC_SECRET='<Reverse WS job secret>'
 go run ./examples/b-server-webhook
 ~~~
 
-Python 3 客户端只使用标准库，复用相同的 `CRY_P2P_BASE_URL`、`CRY_P2P_API_KEY` 和 `CRY_P2P_HMAC_SECRET`。可用 `Client.request` 调用其他 REST 接口，也可用 `verify_webhook` 验签和解压。Python 接收端须为已验签的 nonce 自行维护重放缓存。
+Python 3 客户端只使用标准库，复用相同的 `TICKRELAY_BASE_URL`、`TICKRELAY_API_KEY` 和 `TICKRELAY_HMAC_SECRET`。可用 `Client.request` 调用其他 REST 接口，也可用 `verify_webhook` 验签和解压。Python 接收端须为已验签的 nonce 自行维护重放缓存。
 
 ~~~sh
 python3 examples/b-server-python/client.py --exchange all --symbol BTC-USDT

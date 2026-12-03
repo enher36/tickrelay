@@ -14,15 +14,15 @@ import (
 	"testing"
 	"time"
 
-	"cry-p2p/internal/cache"
-	"cry-p2p/internal/config"
-	"cry-p2p/internal/exchange"
-	"cry-p2p/internal/hub"
-	"cry-p2p/internal/metrics"
-	"cry-p2p/internal/model"
-	"cry-p2p/internal/proxy"
-	"cry-p2p/internal/pusher"
-	"cry-p2p/internal/security"
+	"github.com/enher36/tickrelay/internal/cache"
+	"github.com/enher36/tickrelay/internal/config"
+	"github.com/enher36/tickrelay/internal/exchange"
+	"github.com/enher36/tickrelay/internal/hub"
+	"github.com/enher36/tickrelay/internal/metrics"
+	"github.com/enher36/tickrelay/internal/model"
+	"github.com/enher36/tickrelay/internal/proxy"
+	"github.com/enher36/tickrelay/internal/pusher"
+	"github.com/enher36/tickrelay/internal/security"
 	"github.com/gorilla/websocket"
 )
 
@@ -208,7 +208,7 @@ func TestGatewayRoutes(t *testing.T) {
 		t.Fatalf("metrics: %s, %v", data, err)
 	}
 	data, header = get("/metrics", true, 200)
-	if !strings.Contains(string(data), "cry_p2p_proxy_requests_total 3") || !strings.Contains(header.Get("Content-Type"), "text/plain") {
+	if !strings.Contains(string(data), "tickrelay_proxy_requests_total 3") || !strings.Contains(header.Get("Content-Type"), "text/plain") {
 		t.Fatalf("Prometheus metrics: %s", data)
 	}
 	shutdown()

@@ -18,7 +18,7 @@ import (
 	"sync"
 	"time"
 
-	"cry-p2p/internal/config"
+	"github.com/enher36/tickrelay/internal/config"
 )
 
 const (

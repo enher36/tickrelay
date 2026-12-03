@@ -7,8 +7,8 @@ import (
 	"sort"
 	"strconv"
 
-	"cry-p2p/internal/config"
-	"cry-p2p/internal/model"
+	"github.com/enher36/tickrelay/internal/config"
+	"github.com/enher36/tickrelay/internal/model"
 )
 
 type TickerQuery struct {

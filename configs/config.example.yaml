@@ -1,4 +1,5 @@
-# Copy to configs/config.yaml. Replace the API key and HMAC secrets before use.
+# Copy to configs/config.yaml and set TICKRELAY_CONFIG to load it.
+# Replace the API key and HMAC secrets before use.
 server:
   listen_addr: ":8080"
   read_timeout: 10s
@@ -12,7 +13,7 @@ server:
 
 security:
   api_keys: ["replace-with-a-random-api-key"]
-  hmac_secret: "replace-with-the-server-a-hmac-secret"
+  hmac_secret: "replace-with-the-tickrelay-hmac-secret"
   require_hmac: true
   timestamp_skew_sec: 30
   nonce_ttl_sec: 60
@@ -82,7 +83,7 @@ push:
       target_url: "http://127.0.0.1:9090/webhook"
       hmac_secret: "replace-with-the-webhook-hmac-secret"
       headers:
-        X-Source: "server-a"
+        X-Source: "tickrelay"
       batch_size: 10
       flush_interval_ms: 1000
       gzip: true
@@ -101,7 +102,7 @@ push:
       target_url: "ws://127.0.0.1:9090/reverse-ws"
       hmac_secret: "replace-with-the-reverse-ws-hmac-secret"
       headers:
-        X-Source: "server-a"
+        X-Source: "tickrelay"
       queue_size: 256
 
 logging:

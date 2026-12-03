@@ -10,9 +10,9 @@ import (
 	"testing"
 	"time"
 
-	"cry-p2p/internal/exchange"
-	"cry-p2p/internal/metrics"
-	"cry-p2p/internal/model"
+	"github.com/enher36/tickrelay/internal/exchange"
+	"github.com/enher36/tickrelay/internal/metrics"
+	"github.com/enher36/tickrelay/internal/model"
 	"github.com/gorilla/websocket"
 )
 

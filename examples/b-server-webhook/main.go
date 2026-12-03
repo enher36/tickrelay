@@ -7,7 +7,7 @@ import (
 	"os"
 	"time"
 
-	"cry-p2p/pkg/client"
+	"github.com/enher36/tickrelay/pkg/client"
 	"github.com/gorilla/websocket"
 )
 

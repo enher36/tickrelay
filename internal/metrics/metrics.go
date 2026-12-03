@@ -11,7 +11,7 @@ import (
 	"sync"
 	"time"
 
-	"cry-p2p/internal/model"
+	"github.com/enher36/tickrelay/internal/model"
 )
 
 type HTTPStats struct {
@@ -191,7 +191,7 @@ func (c *Collector) PrometheusHandler() http.Handler {
 		w.Header().Set("Content-Type", "text/plain; version=0.0.4; charset=utf-8")
 		s := c.Snapshot()
 		var out strings.Builder
-		const httpName = "cry_p2p_http_requests_total"
+		const httpName = "tickrelay_http_requests_total"
 		family(&out, httpName, "counter", "HTTP requests handled by the gateway.")
 		for _, row := range s.HTTPRequests {
 			fmt.Fprintf(&out, "%s{method=%s,route=%s,status=%q} %d\n", httpName,
@@ -201,13 +201,13 @@ func (c *Collector) PrometheusHandler() http.Handler {
 			name, help string
 			value      func(UpstreamStats) string
 		}{
-			{"cry_p2p_upstream_requests_total", "Upstream HTTP attempts.", func(row UpstreamStats) string {
+			{"tickrelay_upstream_requests_total", "Upstream HTTP attempts.", func(row UpstreamStats) string {
 				return strconv.FormatUint(row.Count, 10)
 			}},
-			{"cry_p2p_upstream_errors_total", "Failed upstream HTTP attempts.", func(row UpstreamStats) string {
+			{"tickrelay_upstream_errors_total", "Failed upstream HTTP attempts.", func(row UpstreamStats) string {
 				return strconv.FormatUint(row.Errors, 10)
 			}},
-			{"cry_p2p_upstream_latency_milliseconds_total", "Cumulative upstream HTTP latency in milliseconds.", func(row UpstreamStats) string {
+			{"tickrelay_upstream_latency_milliseconds_total", "Cumulative upstream HTTP latency in milliseconds.", func(row UpstreamStats) string {
 				return strconv.FormatFloat(row.TotalLatencyMs, 'f', -1, 64)
 			}},
 		} {
@@ -217,16 +217,16 @@ func (c *Collector) PrometheusHandler() http.Handler {
 					label(string(row.Exchange)), label(row.Endpoint), metric.value(row))
 			}
 		}
-		const cacheName = "cry_p2p_cache_lookups_total"
+		const cacheName = "tickrelay_cache_lookups_total"
 		family(&out, cacheName, "counter", "Market data cache lookups.")
 		fmt.Fprintf(&out, "%s{result=\"hit\"} %d\n%s{result=\"miss\"} %d\n", cacheName, s.CacheHits, cacheName, s.CacheMisses)
-		family(&out, "cry_p2p_ws_downstream_clients", "gauge", "Active downstream WebSocket clients.")
-		fmt.Fprintf(&out, "cry_p2p_ws_downstream_clients %d\n", s.WSDownstreamClients)
-		family(&out, "cry_p2p_ws_upstream_subscriptions", "gauge", "Active upstream WebSocket subscriptions.")
-		fmt.Fprintf(&out, "cry_p2p_ws_upstream_subscriptions %d\n", s.WSUpstreamSubscriptions)
-		family(&out, "cry_p2p_proxy_requests_total", "counter", "Transparent proxy requests.")
-		fmt.Fprintf(&out, "cry_p2p_proxy_requests_total %d\n", s.ProxyRequests)
-		const pushName = "cry_p2p_push_deliveries_total"
+		family(&out, "tickrelay_ws_downstream_clients", "gauge", "Active downstream WebSocket clients.")
+		fmt.Fprintf(&out, "tickrelay_ws_downstream_clients %d\n", s.WSDownstreamClients)
+		family(&out, "tickrelay_ws_upstream_subscriptions", "gauge", "Active upstream WebSocket subscriptions.")
+		fmt.Fprintf(&out, "tickrelay_ws_upstream_subscriptions %d\n", s.WSUpstreamSubscriptions)
+		family(&out, "tickrelay_proxy_requests_total", "counter", "Transparent proxy requests.")
+		fmt.Fprintf(&out, "tickrelay_proxy_requests_total %d\n", s.ProxyRequests)
+		const pushName = "tickrelay_push_deliveries_total"
 		family(&out, pushName, "counter", "Push delivery outcomes.")
 		fmt.Fprintf(&out, "%s{result=\"sent\"} %d\n%s{result=\"failed\"} %d\n%s{result=\"dropped\"} %d\n%s{result=\"retried\"} %d\n",
 			pushName, s.Push.Sent, pushName, s.Push.Failed, pushName, s.Push.Dropped, pushName, s.Push.Retried)

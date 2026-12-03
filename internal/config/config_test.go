@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"cry-p2p/internal/model"
+	"github.com/enher36/tickrelay/internal/model"
 )
 
 func writeConfig(t *testing.T, data string) string {
@@ -65,16 +65,16 @@ push:
       hmac_secret: job-secret
       headers: {X-Job: candles}
 `)
-	t.Setenv("CRY_P2P_SERVER_LISTEN_ADDR", ":9090")
-	t.Setenv("CRY_P2P_SERVER_TLS_ENABLED", "true")
-	t.Setenv("CRY_P2P_SERVER_TLS_CERT_FILE", "cert.pem")
-	t.Setenv("CRY_P2P_SERVER_TLS_KEY_FILE", "key.pem")
-	t.Setenv("CRY_P2P_SECURITY_API_KEYS", "first, second")
-	t.Setenv("CRY_P2P_SECURITY_REQUIRE_HMAC", "true")
-	t.Setenv("CRY_P2P_SECURITY_HMAC_SECRET", "not-a-real-secret")
-	t.Setenv("CRY_P2P_LOGGING_FORMAT", "text")
-	t.Setenv("CRY_P2P_EXCHANGES_BINANCE_ENABLED", "false")
-	t.Setenv("CRY_P2P_PROXY_MAX_BODY_BYTES", "10000000")
+	t.Setenv("TICKRELAY_SERVER_LISTEN_ADDR", ":9090")
+	t.Setenv("TICKRELAY_SERVER_TLS_ENABLED", "true")
+	t.Setenv("TICKRELAY_SERVER_TLS_CERT_FILE", "cert.pem")
+	t.Setenv("TICKRELAY_SERVER_TLS_KEY_FILE", "key.pem")
+	t.Setenv("TICKRELAY_SECURITY_API_KEYS", "first, second")
+	t.Setenv("TICKRELAY_SECURITY_REQUIRE_HMAC", "true")
+	t.Setenv("TICKRELAY_SECURITY_HMAC_SECRET", "not-a-real-secret")
+	t.Setenv("TICKRELAY_LOGGING_FORMAT", "text")
+	t.Setenv("TICKRELAY_EXCHANGES_BINANCE_ENABLED", "false")
+	t.Setenv("TICKRELAY_PROXY_MAX_BODY_BYTES", "10000000")
 	cfg, err := Load(path)
 	if err != nil {
 		t.Fatal(err)
@@ -89,7 +89,7 @@ push:
 	if job := cfg.Push.Jobs[0]; job.BatchSize != 1 || job.PollIntervalMs <= 0 || job.Headers["X-Job"] != "candles" {
 		t.Errorf("unexpected job: %+v", job)
 	}
-	t.Setenv("CRY_P2P_PUSH_JOBS", `[{name: disabled-override, enabled: false}]`)
+	t.Setenv("TICKRELAY_PUSH_JOBS", `[{name: disabled-override, enabled: false}]`)
 	cfg, err = Load(path)
 	if err != nil || len(cfg.Push.Jobs) != 1 || cfg.Push.Jobs[0].Name != "disabled-override" {
 		t.Fatalf("job list override = %+v, %v", cfg, err)
@@ -134,8 +134,8 @@ func TestLoadRejectsInvalidInput(t *testing.T) {
 			t.Errorf("accepted %q", text)
 		}
 	}
-	t.Setenv("CRY_P2P_SERVER_READ_TIMEOUT", "three")
-	if _, err := Load(""); err == nil || !strings.Contains(err.Error(), "CRY_P2P_SERVER_READ_TIMEOUT") {
+	t.Setenv("TICKRELAY_SERVER_READ_TIMEOUT", "three")
+	if _, err := Load(""); err == nil || !strings.Contains(err.Error(), "TICKRELAY_SERVER_READ_TIMEOUT") {
 		t.Fatalf("invalid duration override returned %v", err)
 	}
 }
