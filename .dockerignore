@@ -1,0 +1,7 @@
+.git
+.phase1-tools
+bin
+configs/config.yaml
+*.exe
+*.test
+coverage.out

@@ -1,0 +1,109 @@
+# Copy to configs/config.yaml. Replace the API key and HMAC secrets before use.
+server:
+  listen_addr: ":8080"
+  read_timeout: 10s
+  write_timeout: 15s
+  idle_timeout: 60s
+  shutdown_timeout: 10s
+  tls:
+    enabled: false
+    cert_file: ""
+    key_file: ""
+
+security:
+  api_keys: ["replace-with-a-random-api-key"]
+  hmac_secret: "replace-with-the-server-a-hmac-secret"
+  require_hmac: true
+  timestamp_skew_sec: 30
+  nonce_ttl_sec: 60
+  allowed_ips: []        # Optional IPv4, IPv6 and CIDRs, e.g. ["192.0.2.10/32"].
+  trusted_proxies: []   # Set only to reverse proxies that manage X-Forwarded-For.
+
+outbound:
+  proxy_url: ""         # Optional http://, https://, socks5:// or socks5h:// URL.
+  timeout_sec: 10
+  max_idle_conns: 100
+  max_retries: 2
+  retry_base_backoff_ms: 250
+
+cache:
+  enabled: true
+  max_entries: 10000
+  ticker_ttl_ms: 500
+  order_book_ttl_ms: 250
+  kline_ttl_ms: 1500
+  funding_rate_ttl_ms: 3000
+
+exchanges:
+  okx:
+    enabled: true
+    spot_base_url: "https://www.okx.com"
+    futures_base_url: "https://www.okx.com"
+    spot_ws_url: "wss://ws.okx.com/ws/v5/public"
+    futures_ws_url: "wss://ws.okx.com/ws/v5/public"
+    rate_limit_rps: 8
+    rate_limit_burst: 8
+  binance:
+    enabled: true
+    spot_base_url: "https://api.binance.com"
+    futures_base_url: "https://fapi.binance.com"
+    spot_ws_url: "wss://stream.binance.com:9443/ws"
+    futures_ws_url: "wss://fstream.binance.com/market/ws"
+    rate_limit_rps: 8
+    rate_limit_burst: 8
+  bitget:
+    enabled: true
+    spot_base_url: "https://api.bitget.com"
+    futures_base_url: "https://api.bitget.com"
+    spot_ws_url: "wss://ws.bitget.com/v2/ws/public"
+    futures_ws_url: "wss://ws.bitget.com/v2/ws/public"
+    rate_limit_rps: 8
+    rate_limit_burst: 8
+
+proxy:
+  enabled: true         # Set false if native exchange APIs are unnecessary.
+  allowed_methods: ["GET"]
+  allow_private_headers: false
+  max_body_bytes: 1048576
+  timeout_sec: 15
+
+push:
+  enabled: false
+  jobs:
+    - name: btc-ticker-webhook
+      enabled: true
+      mode: ws
+      exchange: binance
+      market: spot
+      channel: ticker
+      symbol: BTC-USDT
+      # If Server A runs in Docker, point to a hostname reachable from the container.
+      sink_type: webhook
+      target_url: "http://127.0.0.1:9090/webhook"
+      hmac_secret: "replace-with-the-webhook-hmac-secret"
+      headers:
+        X-Source: "server-a"
+      batch_size: 10
+      flush_interval_ms: 1000
+      gzip: true
+      max_retries: 3
+      queue_size: 256
+    - name: btc-kline-reverse-ws
+      enabled: true
+      mode: poll
+      poll_interval_ms: 1000
+      exchange: binance
+      market: spot
+      channel: kline
+      symbol: BTC-USDT
+      interval: 1m       # Required for kline. Use depth for orderbook jobs.
+      sink_type: reverse_ws
+      target_url: "ws://127.0.0.1:9090/reverse-ws"
+      hmac_secret: "replace-with-the-reverse-ws-hmac-secret"
+      headers:
+        X-Source: "server-a"
+      queue_size: 256
+
+logging:
+  level: info           # debug, info, warn, error
+  format: json          # json or text
